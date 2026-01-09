@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Grocery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --green: #4caf50;
+            --green-dark: #3b8a3b;
+            --accent: #ef9800;
+            --text: #111;
+            --muted: #6b6b6b;
+            --max-width: 1250px;
+            --radius: 40px;
+            --container-pad: 28px;
+        }
+
+        /* Reset */
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: var(--text);
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.35;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            border-bottom: 0;
+            padding: 18px var(--container-pad);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .header-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* logo */
+        .logo {
+            height: 74px;
+            object-fit: contain;
+        }
+
+        /* Search */
+        .search {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .search input[type="search"] {
+            width: 300px;
+            max-width: 760px;
+            padding: 18px 74px 18px 34px;
+            border-radius: 48px;
+            border: none;
+            background: linear-gradient(180deg, #4CAF50, #3EA049);
+            color: #fff;
+            font-size: 18px;
+            outline: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .search input::placeholder {
+            color: #eaf7ea;
+            opacity: 0.95
+        }
+
+        .search button {
+            position: relative;
+            margin-left: -60px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: #ffffffcc;
+            cursor: pointer;
+            font-size: 18px;
+            display: grid;
+            place-items: center;
+            outline: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        /* nav */
+        .main-nav {
+            display: flex;
+            gap: 18px;
+            margin-left: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 6px 10px;
+        }
+
+        .nav-link.active {
+            color: var(--green-dark);
+            font-weight: 600
+        }
+
+        /* icons */
+        .icons {
+            margin-left: auto;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        :root {
+            --max-width: 1180px;
+            --accent: #169a44;
+            --muted: #efefef;
+            --text: #111;
+            --radius-lg: 18px;
+            --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+            --gap: 40px;
+            --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: #fff;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* Layout wrapper */
+        .site-wrap {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 36px 20px 80px;
+        }
+
+        /* Page header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* About hero */
+        .about-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--gap);
+            align-items: center;
+            margin-bottom: 48px;
+        }
+
+        /* media */
+        .hero-media {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-media img {
+            display: block;
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+        }
+
+        /* play button overlay */
+        .play-btn {
+            position: absolute;
+            left: 20%;
+            top: 50%;
+            transform: translate(-20%, -50%);
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.18));
+        }
+
+        /* copy */
+        .hero-copy .eyebrow {
+            margin: 0 0 8px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .headline {
+            margin: 6px 0 18px;
+            font-size: 36px;
+            line-height: 1.02;
+            font-weight: 600;
+        }
+
+        .accent {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 40px;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        .lead {
+            color: #5b5b5b;
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 560px;
+        }
+
+        /* Founder highlight */
+        .founder {
+            text-align: center;
+            margin: 36px 0 56px;
+        }
+
+        .founder-name {
+            font-size: 28px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .founder-role {
+            margin: 8px 0 18px;
+            color: #777;
+        }
+
+        .founder-media img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Team section */
+        .team {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .team-eyebrow {
+            margin: 0;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .team-title {
+            margin: 10px 0 30px;
+            font-size: 30px;
+            line-height: 1.15;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+            align-items: start;
+            margin-top: 8px;
+        }
+
+        .member {
+            background: transparent;
+            text-align: center;
+        }
+
+        .member img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .m-name {
+            margin: 16px 0 6px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .m-role {
+            margin: 0;
+            color: #777;
+            font-size: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width:1100px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-media img {
+                height: 420px;
+            }
+
+            .founder-media img {
+                height: 360px;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+
+        @media (max-width:680px) {
+            .site-wrap {
+                padding: 28px 16px 60px;
+            }
+
+            .headline {
+                font-size: 26px;
+            }
+
+            .accent {
+                font-size: 28px;
+                display: block;
+            }
+
+            .hero-media img {
+                height: 300px;
+            }
+
+            .founder-media img {
+                height: 220px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-title {
+                font-size: 22px;
+            }
+
+            .m-name {
+                font-size: 18px;
+            }
+        }
+
+           /* FOOTER */
+.site-footer{
+  margin-top:46px;
+  background:var(--footer-orange);
+  color:#111;
+  padding:36px 18px 18px;
+  border-top:4px solid rgba(0,0,0,0.05);
+}
+
+.footer-inner{
+  max-width:1180px;
+  margin:0 auto;
+  display:flex;
+  gap:28px;
+  padding:10px 20px;
+  align-items:flex-start;
+}
+
+/* brand column */
+.footer-brand{
+  width:220px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  align-items:flex-start;
+}
+.footer-brand .logo{ background:transparent; border-radius:50%; padding:4px; }
+.follow{ margin:0; font-weight:600; color:#222; }
+.socials{ display:flex; gap:12px; }
+.socials .icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  background:#fff;
+  border-radius:6px;
+  font-weight:700;
+}
+
+/* links columns */
+.footer-links{
+  display:flex;
+  gap:28px;
+  flex:1;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+
+.col h4{
+  margin:0 0 8px;
+  text-transform:none;
+  font-weight:700;
+  color:#111;
+}
+.col a{
+  display:block;
+  color:#111;
+  text-decoration:none;
+  margin:6px 0;
+}
+
+/* contact column */
+.col.contact{ min-width:180px; }
+
+/* footer bottom */
+.footer-bottom{
+  margin-top:18px;
+  padding:8px 20px 24px;
+  text-align:center;
+  background:transparent;
+  color:#111;
+  font-size:13px;
+}
+.footer {
+            background-color: #f4a300;
+            /* orange */
+            color: #000;
+            padding: 40px 20px 20px;
+
+
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+        }
+
+        .footer-col {
+            width: 18%;
+            min-width: 180px;
+
+        }
+
+        .logo-col {
+            width: 22%;
+
+        }
+
+
+        .logo {
+            width: 140px;
+            margin-bottom: 10px;
+            margin-left: 50px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .footer-col ul li:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+            margin-left: 50px;
+        }
+
+        .social-icons i {
+            font-size: 20px;
+            background: white;
+            color: black;
+            padding: 10px;
+            margin-right: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <img src="logo.png" alt="The Market logo" class="logo">
+            </div>
+
+            <form class="search" role="search" aria-label="Search products">
+                <input type="search" placeholder="Search product category" aria-label="Search product category">
+                <button type="submit" aria-label="Search">🔍</button>
+            </form>
+
+            <nav class="main-nav" aria-label="Primary">
+                <a class="nav-link" href="home.html">Home</a>
+                <a class="nav-link" href="shopping.html">Shopping</a>
+                <a class="nav-link" href="categories.html">Categories</a>
+                <a class="nav-link" href="blogs.html">Blogs</a>
+                <a class="nav-link active" href="contact.html">Contact us</a>
+                <a class="nav-link" href="about.html">About us</a>
+            </nav>
+
+            <div class="icons">
+                <!-- Using emoji / plain text icons (no inline SVGs) -->
+                <button class="icon-btn" aria-label="Profile"><img src="Frame 30485.png" alt="user"
+                        class="avatar"></button>
+                <button class="icon-btn" aria-label="Wishlist">♡</button>
+                <button class="icon-btn" aria-label="Cart">🛒</button>
+                <button class="icon-btn" aria-label="Notifications">🔔</button>
+            </div>
+        </div>
+    </header>
+    <main class="site-wrap">
+
+        <!-- Page heading -->
+        <header class="page-header">
+            <h1>About Us</h1>
+        </header>
+
+        <!-- About hero: image left, text right -->
+        <section class="about-hero">
+            <figure class="hero-media" aria-hidden="true">
+                <img src="Group 30729.png"
+                    alt="Shopping produce">
+                </figure>
+
+            <div class="hero-copy">
+                <p class="eyebrow">About us</p>
+                <h2 class="headline">Your Trusted Partner in<br><span class="accent">Fresh Grocery Delivery</span></h2>
+
+                <p class="lead">
+                    A grocery store is a retail store that primarily sells a general line of food, such as fruits,
+                    vegetables, meat, poultry, canned and frozen foods. Synonyms for grocery stores include supermarkets
+                    and food stores.
+                </p>
+            </div>
+        </section>
+
+        <!-- Founder highlight -->
+        <section class="founder">
+            <h3 class="founder-name">Jenny Alexa</h3>
+            <p class="founder-role">Our Founder</p>
+
+            <div class="founder-media">
+                <img src="istockphoto-2178135555-612x612.png"
+                    alt="Founder">
+            </div>
+        </section>
+
+        <!-- Team section -->
+        <section class="team">
+            <p class="team-eyebrow">Our team</p>
+            <h2 class="team-title">Meet The Passionate <br> <span class="accent">Team Behind Our Success</span></h2>
+
+            <div class="team-grid">
+                <article class="member">
+                    <img src="istockphoto-2207874292-612x612.png"
+                        alt="Bessi Cooper">
+                    <h4 class="m-name">Bessi Cooper</h4>
+                    <p class="m-role">CEO</p>
+                </article>
+
+                <article class="member">
+                    <img src="istockphoto-1889337604-612x612.png"
+                        alt="Jane Cooper">
+                    <h4 class="m-name">Jane Cooper</h4>
+                    <p class="m-role">General Manager</p>
+                </article>
+
+                <article class="member">
+                    <img src="istockphoto-927771720-612x612.png"
+                        alt="Robert Axe">
+                    <h4 class="m-name">Robert Axe</h4>
+                    <p class="m-role">Sales Executive</p>
+                </article>
+            </div>
+        </section>
+</main>
+
+<footer class="footer">
+        <div class="footer-container">
+
+            <!-- Logo & Social -->
+            <div class="footer-col logo-col">
+                <img src="logo.png" alt="The Market Logo" class="logo">
+                <p>Follow Us On :</p>
+                <div class="social-icons">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul>
+                    <li>About us</li>
+                    <li>Blog</li>
+                    <li>Contact us</li>
+                    <li>Career</li>
+                </ul>
+            </div>
+
+            <!-- Customer Service -->
+            <div class="footer-col">
+                <h3>Customer service</h3>
+                <ul>
+                    <li>My Account</li>
+                    <li>Track your order</li>
+                    <li>Return</li>
+                    <li>FAQ</li>
+                </ul>
+            </div>
+
+            <!-- Information -->
+            <div class="footer-col">
+                <h3>Our information</h3>
+                <ul>
+                    <li>Privacy</li>
+                    <li>User terms & Conditions</li>
+                    <li>Return Policy</li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-col">
+                <h3>Contact info</h3>
+                <p>123-456-789</p>
+                <p>example@gmail.com</p>
+                <p>72, north street</p>
+                <p>Mumbai-001</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 My market. All rights reserved.</p>
+            <p>Terms & Conditions | Privacy Policy</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

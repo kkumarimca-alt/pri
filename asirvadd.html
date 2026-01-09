@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Grocery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --green: #4caf50;
+            --green-dark: #3b8a3b;
+            --accent: #ef9800;
+            --text: #111;
+            --muted: #6b6b6b;
+            --max-width: 1250px;
+            --radius: 40px;
+            --container-pad: 28px;
+        }
+
+        /* Reset */
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: var(--text);
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.35;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            border-bottom: 0;
+            padding: 18px var(--container-pad);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .header-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* logo */
+        .logo {
+            height: 74px;
+            object-fit: contain;
+        }
+
+        /* Search */
+        .search {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .search input[type="search"] {
+            width: 300px;
+            max-width: 760px;
+            padding: 18px 74px 18px 34px;
+            border-radius: 48px;
+            border: none;
+            background: linear-gradient(180deg, #4CAF50, #3EA049);
+            color: #fff;
+            font-size: 18px;
+            outline: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .search input::placeholder {
+            color: #eaf7ea;
+            opacity: 0.95
+        }
+
+        .search button {
+            position: relative;
+            margin-left: -60px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: #ffffffcc;
+            cursor: pointer;
+            font-size: 18px;
+            display: grid;
+            place-items: center;
+            outline: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        /* nav */
+        .main-nav {
+            display: flex;
+            gap: 18px;
+            margin-left: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 6px 10px;
+        }
+
+        .nav-link.active {
+            color: var(--green-dark);
+            font-weight: 600
+        }
+
+        /* icons */
+        .icons {
+            margin-left: auto;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --accent-green: #3da34f;
+            /* green used for footer/buttons */
+            --accent-light: #bfe792;
+            /* pale yellow/green behind image */
+            --muted: #f2f2f2;
+            --card-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --text: #111;
+            --muted-text: #666;
+            --badge-bg: #d8ea48;
+            --badge-text: #0d2b00;
+            font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 36px auto;
+            padding: 0 20px 80px;
+        }
+
+        /* Product section */
+        .product {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 40px;
+            align-items: start;
+            margin-bottom: 48px;
+        }
+
+        /* Left image card */
+        .image-card {
+            background: linear-gradient(90deg, var(--accent-light) 0%, #f8f9cc 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            min-height: 420px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 560px;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px 12px 0 0;
+        }
+
+        /* Footer overlay on image */
+        .image-footer {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--accent-green);
+            color: #062a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 22px;
+            border-radius: 0 0 12px 12px;
+        }
+
+        /* left meta */
+        .product-meta {
+            color: #082812;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .product-price {
+            margin-top: 8px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* right meta on footer */
+        .image-right-meta {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .discount {
+            font-weight: 600;
+            color: #021a10;
+        }
+
+        /* rating stars */
+        .rating .star {
+            color: #ffd200;
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+            font-size: 22px;
+            margin-left: 4px;
+        }
+
+        /* Right details column */
+        .product-right {
+            padding-top: 8px;
+        }
+
+        .title {
+            font-size: 28px;
+            margin: 6px 0 18px;
+            text-shadow: 0 6px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .tagline {
+            color: var(--muted-text);
+            font-weight: 600;
+            margin-bottom: 18px;
+            font-size: 18px;
+        }
+
+        .description p {
+            line-height: 1.6;
+            margin: 14px 0;
+            font-size: 18px;
+            color: #111;
+        }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .btn {
+            border: 0;
+            padding: 14px 34px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            color: #062a1a;
+            font-weight: 600;
+        }
+
+        .btn-outline {
+            background: #fff;
+            border: 1.6px solid #e0e0e0;
+            color: #d88419;
+            font-weight: 600;
+        }
+
+        /* Similar products carousel */
+        .similar {
+            margin-top: 28px;
+        }
+
+        .similar-title {
+            font-size: 30px;
+            margin: 18px 0 16px;
+        }
+
+        /* horizontal scroll container */
+        .carousel {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            padding-top: 8px;
+        }
+
+        /* cards */
+        .card {
+            min-width: 260px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card-top {
+            position: relative;
+            background: #fff;
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* small badge */
+        .card-badge {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-weight: 700;
+            line-height: 1;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .card-image {
+            width: 92%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        /* wishlist heart */
+        .fav {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background: transparent;
+            border: 0;
+            color: #15a064;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* card body */
+        .card-body {
+            padding: 14px;
+            background: #efefef;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 150px;
+        }
+
+        .card-category {
+            color: #1a8a4f;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #111;
+        }
+
+        .card-weight {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .card-price {
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .card-rating {
+            color: #f0c929;
+            font-weight: 700;
+        }
+
+        /* small add button */
+        .small-add {
+            margin-top: auto;
+            align-self: flex-end;
+            background: #fff;
+            border: 1.6px solid #e0e0e0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width:980px) {
+            .product {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 420px;
+            }
+
+            .product-right {
+                margin-top: 6px;
+            }
+
+            .carousel {
+                gap: 14px;
+            }
+
+            .card {
+                min-width: 240px;
+            }
+        }
+
+        @media (max-width:520px) {
+            .product-image {
+                height: 320px;
+            }
+
+            .image-footer {
+                padding: 12px;
+            }
+
+            .product-right .title {
+                font-size: 22px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .footer {
+            background-color: #f4a300;
+            /* orange */
+            color: #000;
+            padding: 40px 20px 20px;
+
+
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+        }
+
+        .footer-col {
+            width: 18%;
+            min-width: 180px;
+
+        }
+
+        .logo-col {
+            width: 22%;
+
+        }
+
+
+        .logo {
+            width: 140px;
+            margin-bottom: 10px;
+            margin-left: 50px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .footer-col ul li:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+            margin-left: 50px;
+        }
+
+        .social-icons i {
+            font-size: 20px;
+            background: white;
+            color: black;
+            padding: 10px;
+            margin-right: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <img src="logo.png" alt="The Market logo" class="logo">
+            </div>
+
+            <form class="search" role="search" aria-label="Search products">
+                <input type="search" placeholder="Search product category" aria-label="Search product category">
+                <button type="submit" aria-label="Search">🔍</button>
+            </form>
+
+            <nav class="main-nav" aria-label="Primary">
+                <a class="nav-link" href="home.html">Home</a>
+                <a class="nav-link active" href="shopping.html">Shopping</a>
+                <a class="nav-link" href="categories.html">Categories</a>
+                <a class="nav-link" href="blogs.html">Blogs</a>
+                <a class="nav-link" href="contact.html">Contact us</a>
+                <a class="nav-link" href="about.html">About us</a>
+            </nav>
+
+            <div class="icons">
+                <button class="icon-btn" aria-label="Profile"><img src="Frame 30485.png" alt="user"
+                        class="avatar"></button>
+                <button class="icon-btn" aria-label="Wishlist">♡</button>
+                <button class="icon-btn" aria-label="Cart">🛒</button>
+                <button class="icon-btn" aria-label="Notifications">🔔</button>
+            </div>
+        </div>
+    </header>
+    <main class="page">
+        <!-- Product area -->
+        <section class="product">
+            <div class="product-left">
+                <div class="image-card">
+                    <!-- Main image: replace src with your product image -->
+                    <img src="bhgu.png" alt="Aashirvaad Attaa" class="product-image">
+
+                    <div class="image-footer">
+                        <div class="product-meta">
+                            <div class="product-name">Ashirvaad Attaa</div>
+                            <div class="product-price">$200</div>
+                        </div>
+
+                        <div class="image-right-meta">
+                            <div class="discount">25%Off</div>
+
+                            <div class="rating" aria-hidden="true">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="product-right">
+                <h1 class="title">Asirvaad Attaa</h1>
+
+                <p class="tagline">Freshness &amp; Quality Focus</p>
+
+                <div class="description">
+                    <p>Made from the finest wheat grains, Aashirvaad Atta brings you soft, fluffy rotis packed with
+                        natural goodness and taste.</p>
+                    <p>Trusted by millions of Indian households, Aashirvaad Atta delivers the authentic taste of home
+                        with every meal.</p>
+                    <p>Rich in fiber and essential nutrients, Aashirvaad Atta helps you and your family stay healthy and
+                        energized every day.</p>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary">Checkout</button>
+                    <button class="btn btn-outline">Addcart+</button>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Similar products -->
+        <section class="similar">
+            <h2 class="similar-title">Similar Products</h2>
+
+            <div class="carousel">
+                <!-- Repeat this card for each item -->
+                <article class="card">
+                    <div class="card-top">
+                        <span class="card-badge">20%<br>off</span>
+                        <img src="Nutraj-Flax-Seeds.png" alt="" class="card-image">
+                        <button class="fav" aria-label="Add to wishlist">♡</button>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-category">Grocery</div>
+                        <div class="card-title">Flax Seeds</div>
+                        <div class="card-weight">250g</div>
+
+                        <div class="card-bottom">
+                            <div class="card-price">$134</div>
+                            <div class="card-rating">★ 4.5</div>
+                        </div>
+
+                        <button class="small-add">Add 🛒</button>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <span class="card-badge">20%<br>off</span>
+                        <img src="Parrys-White-Label-Sugar.png" alt="" class="card-image">
+                        <button class="fav" aria-label="Add to wishlist">♡</button>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-category">Grocery</div>
+                        <div class="card-title">White Label Sugar</div>
+                        <div class="card-weight">1kg</div>
+
+                        <div class="card-bottom">
+                            <div class="card-price">$50</div>
+                            <div class="card-rating">★ 4.5</div>
+                        </div>
+
+                        <button class="small-add">Add 🛒</button>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <span class="card-badge">20%<br>off</span>
+                        <img src="Bhagyalakshmi-Ragi-Flour.png" alt="" class="card-image">
+                        <button class="fav" aria-label="Add to wishlist">♡</button>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-category">Grocery</div>
+                        <div class="card-title">Ragi Flour</div>
+                        <div class="card-weight">250g</div>
+
+                        <div class="card-bottom">
+                            <div class="card-price">$320</div>
+                            <div class="card-rating">★ 4.5</div>
+                        </div>
+
+                        <button class="small-add">Add 🛒</button>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-top">
+                        <span class="card-badge">20%<br>off</span>
+                        <img src="bhgu.png" alt="" class="card-image">
+                        <button class="fav" aria-label="Add to wishlist">♡</button>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card-category">Grocery</div>
+                        <div class="card-title">Ashirvaad Attaa</div>
+                        <div class="card-weight">1g</div>
+
+                        <div class="card-bottom">
+                            <div class="card-price">$200</div>
+                            <div class="card-rating">★ 4.5</div>
+                        </div>
+
+                        <button class="small-add">Add 🛒</button>
+                    </div>
+                </article>
+
+                <!-- add more cards as needed -->
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Logo & Social -->
+            <div class="footer-col logo-col">
+                <img src="logo.png" alt="The Market Logo" class="logo">
+                <p>Follow Us On :</p>
+                <div class="social-icons">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul>
+                    <li>About us</li>
+                    <li>Blog</li>
+                    <li>Contact us</li>
+                    <li>Career</li>
+                </ul>
+            </div>
+
+            <!-- Customer Service -->
+            <div class="footer-col">
+                <h3>Customer service</h3>
+                <ul>
+                    <li>My Account</li>
+                    <li>Track your order</li>
+                    <li>Return</li>
+                    <li>FAQ</li>
+                </ul>
+            </div>
+
+            <!-- Information -->
+            <div class="footer-col">
+                <h3>Our information</h3>
+                <ul>
+                    <li>Privacy</li>
+                    <li>User terms & Conditions</li>
+                    <li>Return Policy</li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-col">
+                <h3>Contact info</h3>
+                <p>123-456-789</p>
+                <p>example@gmail.com</p>
+                <p>72, north street</p>
+                <p>Mumbai-001</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 My market. All rights reserved.</p>
+            <p>Terms & Conditions | Privacy Policy</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
